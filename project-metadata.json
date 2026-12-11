@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "name": "circuit-breaker-replay-lab",
+  "title": "Circuit Breaker Replay Lab",
+  "summary": "Replay a deterministic sequential service-call circuit breaker with failure thresholds, cooldown and half-open trial behavior.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+",
+  "dependencies": "Python standard library",
+  "interface": {
+    "kind": "cli",
+    "example": "python tool.py input.json",
+    "inputs": "Nondecreasing integer timestamps, supplied hypothetical call outcomes, consecutive-failure threshold and positive cooldown seconds.",
+    "outputs": "Per-event allow or reject decision, resulting breaker state, consecutive failures, and summary call counts.",
+    "documentation": "README.md",
+    "limitations": "Single sequential simulation with one trial at expiry. Rejected hypothetical outcomes are ignored. Not a concurrency-safe production breaker, actual network caller, health checker or recovery guarantee. No real commands executed."
+  },
+  "source_files": [
+    "tool.py"
+  ],
+  "test_files": [
+    "test_tool.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "circuit-breaker",
+    "resilience",
+    "service-recovery",
+    "simulation",
+    "automation",
+    "python",
+    "unlimitedbd-labs",
+    "open-source",
+    "offline-tools"
+  ],
+  "hashtags": [
+    "#CircuitBreaker",
+    "#Resilience",
+    "#ServiceRecovery",
+    "#Simulation",
+    "#Automation",
+    "#Python",
+    "#UnlimitedbdLabs",
+    "#OpenSource",
+    "#OfflineTools"
+  ],
+  "discovery_text": "Replay a deterministic sequential service-call circuit breaker with failure thresholds, cooldown and half-open trial behavior. Inputs: Nondecreasing integer timestamps, supplied hypothetical call outcomes, consecutive-failure threshold and positive cooldown seconds. Outputs: Per-event allow or reject decision, resulting breaker state, consecutive failures, and summary call counts. Limits: Single sequential simulation with one trial at expiry. Rejected hypothetical outcomes are ignored. Not a concurrency-safe production breaker, actual network caller, health checker or recovery guarantee. No real commands executed.",
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "metadata_format": "UnlimitedBD Labs custom discovery metadata; not an execution authorization or standardized tool schema"
+}

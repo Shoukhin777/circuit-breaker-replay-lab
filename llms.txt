@@ -1,0 +1,21 @@
+# Circuit Breaker Replay Lab
+
+> Replay a deterministic sequential service-call circuit breaker with failure thresholds, cooldown and half-open trial behavior.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: Nondecreasing integer timestamps, supplied hypothetical call outcomes, consecutive-failure threshold and positive cooldown seconds.
+- Output: Per-event allow or reject decision, resulting breaker state, consecutive failures, and summary call counts.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: Single sequential simulation with one trial at expiry. Rejected hypothetical outcomes are ignored. Not a concurrency-safe production breaker, actual network caller, health checker or recovery guarantee. No real commands executed.
